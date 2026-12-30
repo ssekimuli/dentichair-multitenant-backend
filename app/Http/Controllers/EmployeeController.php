@@ -129,7 +129,7 @@ class EmployeeController extends Controller
         $validated = $request->validate([
             'name' => 'required|string',
             'avatar' => 'nullable|string',
-            'email' => 'required|email|unique:employees,email',
+            'email' => 'nullable|email|unique:employees,email',
             'phone' => 'nullable|string',
             'role' => 'required|exists:role_permissions,id',
             'salary' => 'required|numeric',
@@ -145,7 +145,7 @@ class EmployeeController extends Controller
         $employee = Employee::create([
             'name' => $validated['name'],
             'avatar' => $validated['avatar'] ?? null,
-            'email' => $validated['email'],
+            'email' => $validated['email'] ?? null,
             'phone' => $validated['phone'] ?? null,
             'role_id' => $validated['role'],
             'role' => $role->name ?? 'Unknown',
